@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Heat and Latent Heat Lab</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Heat and Latent Heat Lab</h1>
+  <p>الحرارة النوعية، خلط الكتل، التسخين الكهربي، والحرارة الكامنة للانصهار والتبخر</p>
+</header>
+<main>
+<section>
+  <h2>1) كمية الحرارة Q = m c ΔT</h2>
+  <div class="grid">
+    <div><label for="hm">الكتلة m (kg)</label><input id="hm" value="1"></div>
+    <div><label for="hmat">المادة</label>
+      <select id="hmat">
+        <option value="water">ماء</option><option value="ice">تلج</option><option value="aluminium">ألومنيوم</option>
+        <option value="copper">نحاس</option><option value="iron">حديد</option><option value="glass">زجاج</option>
+        <option value="lead">رصاص</option><option value="brass">نحاس أصفر</option>
+      </select></div>
+    <div><label for="hdT">التغير في الحرارة ΔT (K)</label><input id="hdT" value="60"></div>
+  </div>
+  <p class="hint">الحرارة النوعية للماء 4180 J/(kg·K)، وكل قيمة في الجدول من ورقة المنهج.</p>
+  <p style="margin-top:12px"><button onclick="runHeat()">احسب Q</button></p>
+  <div id="hout"></div>
+</section>
+
+<section>
+  <h2>2) خلط كتلتين</h2>
+  <div class="grid">
+    <div><label for="m1">الكتلة الأولى m₁ (kg)</label><input id="m1" value="0.2"></div>
+    <div><label for="c1">حرارتها النوعية c₁</label><input id="c1" value="900"></div>
+    <div><label for="t1">حرارتها T₁ (°C)</label><input id="t1" value="100"></div>
+    <div><label for="m2">الكتلة الثانية m₂ (kg)</label><input id="m2" value="0.5"></div>
+    <div><label for="c2">حرارتها النوعية c₂</label><input id="c2" value="4180"></div>
+    <div><label for="t2">حرارتها T₂ (°C)</label><input id="t2" value="20"></div>
+  </div>
+  <p class="hint">بفرض مفيش فقد للحرارة: الحرارة المفقودة = الحرارة المكتسبة.</p>
+  <p style="margin-top:12px"><button onclick="runMix()">احسب الحرارة النهائية</button></p>
+  <div id="mout"></div>
+</section>
+
+<section>
+  <h2>3) الحرارة النوعية من التسخين الكهربي</h2>
+  <div class="grid">
+    <div><label for="lv">الجهد V (V)</label><input id="lv" value="12"></div>
+    <div><label for="la">التيار I (A)</label><input id="la" value="2"></div>
+    <div><label for="lt">الزمن t (s)</label><input id="lt" value="300"></div>
+    <div><label for="lm">الكتلة m (kg)</label><input id="lm" value="0.5"></div>
+    <div><label for="ldT">الارتفاع ΔT (K)</label><input id="ldT" value="10"></div>
+  </div>
+  <p class="hint">c = V I t / (m ΔT)، والطاقة الكهربية V I t تُقارن بالحرارة المفيدة لحساب الكفاءة.</p>
+  <p style="margin-top:12px"><button onclick="runLab()">احسب c والكفاءة</button></p>
+  <div id="lout"></div>
+</section>
+
+<section>
+  <h2>4) الحرارة الكامنة</h2>
+  <div class="grid">
+    <div><label for="km">الكتلة m (kg)</label><input id="km" value="0.5"></div>
+    <div><label for="ktype">العملية</label>
+      <select id="ktype">
+        <option value="iceMelt">انصهار تلج</option>
+        <option value="waterBoil">تبخير ماء</option>
+        <option value="steamCondense">تكثيف بخار</option>
+        <option value="waterFreeze">تجمد ماء</option>
+      </select></div>
+    <div><label for="kL">الحرارة الكامنة L (J/kg)</label><input id="kL" value="334000"></div>
+  </div>
+  <p class="hint">Q = m L. اختار العملية يتغيّر القيمة الافتراضية لـ L.</p>
+  <p style="margin-top:12px"><button onclick="runLatent()">احسب Q</button></p>
+  <div id="kout"></div>
+</section>
+
+<section>
+  <h2>5) تلج من تحت الصفر لحد ماء دافي</h2>
+  <div class="grid">
+    <div><label for="im">الكتلة m (kg)</label><input id="im" value="1"></div>
+    <div><label for="istart">حرارة البداية (°C)</label><input id="istart" value="-10"></div>
+    <div><label for="iend">حرارة النهاية (°C)</label><input id="iend" value="20"></div>
+  </div>
+  <p class="hint">ثلاث مراحل: تسخين التلج، ثم الانصهار، ثم تسخين الماء الناتج.</p>
+  <p style="margin-top:12px"><button onclick="runIce()">احسب المراحل</button></p>
+  <div id="iout"></div>
+</section>
+<footer>Amer Karim · الحرارة والكامنة · c للماء 4180 و L للانصهار 334 kJ/kg</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+function v(id) { return document.getElementById(id).value; }
+
+function runHeat() {
+  try {
+    var c = HeatLab.specificHeat(v('hmat'));
+    var q = HeatLab.heatEnergy(v('hm'), c, v('hdT'));
+    show('hout', [row('الحرارة النوعية c', num(c) + ' J/(kg·K)'), row('كمية الحرارة Q', num(q) + ' J'), row('بالكيلوجول', num(q / 1000) + ' kJ')]);
+  } catch (e) { fail('hout', e); }
+}
+
+function runMix() {
+  try {
+    var t = HeatLab.mixtureTemp(v('m1'), v('c1'), v('t1'), v('m2'), v('c2'), v('t2'));
+    show('mout', [row('الحرارة النهائية', num(t) + ' °C'), row('الحرارة المفقودة من الأولى', num(Number(v('m1')) * Number(v('c1')) * (Number(v('t1')) - t)) + ' J'), row('الحرارة المكتسبة للثانية', num(Number(v('m2')) * Number(v('c2')) * (t - Number(v('t2')))) + ' J')]);
+  } catch (e) { fail('mout', e); }
+}
+
+function runLab() {
+  try {
+    var c = HeatLab.specificHeatFromLab(v('lv'), v('la'), v('lt'), v('lm'), v('ldT'));
+    var input = HeatLab.electricalEnergy(v('lv'), v('la'), v('lt'));
+    var useful = HeatLab.heatEnergy(v('lm'), c, v('ldT'));
+    show('lout', [row('الطاقة الكهربية V I t', num(input) + ' J'), row('الحرارة النوعية c', num(c) + ' J/(kg·K)'), row('الحرارة المفيدة m c ΔT', num(useful) + ' J'), row('الكفاءة', num(HeatLab.heaterEfficiency(useful, input) * 100) + ' %')]);
+  } catch (e) { fail('lout', e); }
+}
+
+document.getElementById('ktype').addEventListener('change', function () {
+  document.getElementById('kL').value = HeatLab.LATENT[this.value];
+});
+
+function runLatent() {
+  try {
+    var q = HeatLab.latentEnergy(v('km'), v('kL'));
+    show('kout', [row('كمية الحرارة Q', num(q) + ' J'), row('بالكيلوجول', num(q / 1000) + ' kJ')]);
+  } catch (e) { fail('kout', e); }
+}
+
+function runIce() {
+  try {
+    var r = HeatLab.iceToWaterEnergy(v('im'), v('istart'), v('iend'));
+    show('iout', [row('تسخين التلج', num(r.warmingIce) + ' J'), row('الانصهار', num(r.melting) + ' J'), row('تسخين الماء', num(r.warmingWater) + ' J'), row('المجموع', num(r.total) + ' J')]);
+  } catch (e) { fail('iout', e); }
+}
+</script>
+</html>

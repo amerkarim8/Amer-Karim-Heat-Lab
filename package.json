@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-heat-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Heat and latent heat lab: specific heat, mixtures, electrical heating, melting and boiling, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
