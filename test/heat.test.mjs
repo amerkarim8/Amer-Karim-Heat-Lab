@@ -60,6 +60,12 @@ test("the heater efficiency is the useful heat over the electrical energy", () =
   assert.throws(() => H.heaterEfficiency(0, 7200), /أكبر من صفر/);
 });
 
+test("the percentage error of a lab value against the accepted one", () => {
+  close(H.relativeError(1440, 4180), (1440 - 4180) / 4180 * 100, 1e-12, "a measured c below the accepted value is a negative error");
+  close(H.relativeError(4180, 4180), 0, 1e-12, "no error when they agree");
+  assert.throws(() => H.relativeError(1440, 0), /أكبر من صفر/);
+});
+
 test("nonsense input is refused, not guessed", () => {
   assert.throws(() => H.heatEnergy("abc", 900, 10), /مش رقم/);
   assert.throws(() => H.heatEnergy(1, 0, 10), /أكبر من صفر/);

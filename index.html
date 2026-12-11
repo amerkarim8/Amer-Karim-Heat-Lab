@@ -69,8 +69,13 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
     <div><label for="lt">الزمن t (s)</label><input id="lt" value="300"></div>
     <div><label for="lm">الكتلة m (kg)</label><input id="lm" value="0.5"></div>
     <div><label for="ldT">الارتفاع ΔT (K)</label><input id="ldT" value="10"></div>
+    <div><label for="lmat">المادة المسخنة</label>
+      <select id="lmat">
+        <option value="water">ماء</option><option value="aluminium">ألومنيوم</option><option value="copper">نحاس</option>
+        <option value="iron">حديد</option><option value="glass">زجاج</option><option value="lead">رصاص</option>
+      </select></div>
   </div>
-  <p class="hint">c = V I t / (m ΔT)، والطاقة الكهربية V I t تُقارن بالحرارة المفيدة لحساب الكفاءة.</p>
+  <p class="hint">c المقاسة = V I t / (m ΔT). الحرارة المفيدة بتحسب من c المعروفة للمادة، فالكفاءة ونسبة الخطأ في c بيطلعوا معنى حقيقي.</p>
   <p style="margin-top:12px"><button onclick="runLab()">احسب c والكفاءة</button></p>
   <div id="lout"></div>
 </section>
@@ -132,9 +137,17 @@ function runMix() {
 function runLab() {
   try {
     var c = HeatLab.specificHeatFromLab(v('lv'), v('la'), v('lt'), v('lm'), v('ldT'));
+    var known = HeatLab.specificHeat(v('lmat'));
     var input = HeatLab.electricalEnergy(v('lv'), v('la'), v('lt'));
-    var useful = HeatLab.heatEnergy(v('lm'), c, v('ldT'));
-    show('lout', [row('الطاقة الكهربية V I t', num(input) + ' J'), row('الحرارة النوعية c', num(c) + ' J/(kg·K)'), row('الحرارة المفيدة m c ΔT', num(useful) + ' J'), row('الكفاءة', num(HeatLab.heaterEfficiency(useful, input) * 100) + ' %')]);
+    var useful = HeatLab.heatEnergy(v('lm'), known, v('ldT'));
+    show('lout', [
+      row('الطاقة الكهربية V I t', num(input) + ' J'),
+      row('الحرارة النوعية المقاسة c', num(c) + ' J/(kg·K)'),
+      row('القيمة المعروفة للمادة', num(known) + ' J/(kg·K)'),
+      row('نسبة الخطأ في c', num(HeatLab.relativeError(c, known)) + ' %'),
+      row('الحرارة المفيدة m c ΔT', num(useful) + ' J'),
+      row('الكفاءة', num(HeatLab.heaterEfficiency(useful, input) * 100) + ' %')
+    ]);
   } catch (e) { fail('lout', e); }
 }
 

@@ -94,6 +94,12 @@
     return electricalPower(volts, amps) * pos(seconds, 't');
   }
 
+  // The percentage the measured value is off the accepted one, which is what the lab report asks for
+  function relativeError(measured, accepted) {
+    var a = pos(accepted, 'accepted');
+    return (real(measured, 'measured') - a) / a * 100;
+  }
+
   // How much of the electrical energy actually went into the water
   function heaterEfficiency(usefulJ, inputJ) {
     return pos(usefulJ, 'useful') / pos(inputJ, 'input');
@@ -112,7 +118,8 @@
     iceToWaterEnergy: iceToWaterEnergy,
     electricalPower: electricalPower,
     electricalEnergy: electricalEnergy,
-    heaterEfficiency: heaterEfficiency
+    heaterEfficiency: heaterEfficiency,
+    relativeError: relativeError
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HeatLab = api;
